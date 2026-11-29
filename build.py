@@ -14,7 +14,7 @@ GOOGLE_VERIFY = "5jVOTsCNLuo-kjPYA45SDNmiX0FaXkE50mFVW6SGGp4"  # 구글 서치�
 # 방문 분석. 값을 비우면("") 그 태그는 들어가지 않는다.
 GOOGLE_TAG = "GTM-578KTM5N"  # 구글 애널리틱스(GA4)가 준 설치 태그. 속성 「irefood.com」, 측정 ID G-00BR4PVW5E
 NAVER_WA = "8ae106ef824838"  # 네이버 애널리틱스 발급 ID (사이트명 「이레푸드서비스」)
-META_PIXEL = ""  # 메타 픽셀(데이터 세트) ID. 숫자만 넣는다. 전화 클릭은 Contact, 견적 문의 전송은 Lead 로 남는다
+META_PIXEL = "2101498833820288"  # 메타 픽셀(데이터 세트) ID. 숫자만 넣는다. 전화 클릭은 Contact, 견적 문의 전송은 Lead 로 남는다
 
 
 def analytics():
