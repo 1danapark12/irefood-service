@@ -54,7 +54,11 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // 방문 분석: 전화·견적 문의·스마트스토어 클릭을 이벤트로 남긴다 (태그가 없으면 아무 일도 하지 않는다)
-  const track = (name, params) => { if (typeof window.gtag === "function") window.gtag("event", name, params || {}); };
+  const META_EVENT = { phone_click: "Contact", generate_lead: "Lead" };
+  const track = (name, params) => {
+    if (typeof window.gtag === "function") window.gtag("event", name, params || {});
+    if (typeof window.fbq === "function" && META_EVENT[name]) window.fbq("track", META_EVENT[name]);
+  };
   window.IRE_TRACK = track;
   document.addEventListener("click", (e) => {
     const a = e.target.closest("a[href]");

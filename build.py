@@ -14,13 +14,14 @@ GOOGLE_VERIFY = "5jVOTsCNLuo-kjPYA45SDNmiX0FaXkE50mFVW6SGGp4"  # 구글 서치�
 # 방문 분석. 값을 비우면("") 그 태그는 들어가지 않는다.
 GOOGLE_TAG = "GTM-578KTM5N"  # 구글 애널리틱스(GA4)가 준 설치 태그. 속성 「irefood.com」, 측정 ID G-00BR4PVW5E
 NAVER_WA = "8ae106ef824838"  # 네이버 애널리틱스 발급 ID (사이트명 「이레푸드서비스」)
+META_PIXEL = ""  # 메타 픽셀(데이터 세트) ID. 숫자만 넣는다. 전화 클릭은 Contact, 견적 문의 전송은 Lead 로 남는다
 
 
 def analytics():
-    """<head> 맨 앞에 넣는 구글 태그. irefood.com 에서 열렸을 때만 불러온다 (사본 주소·로컬 미리보기는 집계하지 않는다)."""
-    if not GOOGLE_TAG:
-        return ""
-    return f"""<script>
+    """<head> 맨 앞에 넣는 구글 태그·메타 픽셀. irefood.com 에서 열렸을 때만 불러온다 (사본 주소·로컬 미리보기는 집계하지 않는다)."""
+    out = ""
+    if GOOGLE_TAG:
+        out += f"""<script>
   if (/(^|\\.)irefood\\.com$/.test(location.hostname)) {{
     var gt = document.createElement('script');
     gt.async = true;
@@ -32,6 +33,16 @@ def analytics():
   }}
 </script>
 """
+    if META_PIXEL:
+        out += f"""<script>
+  if (/(^|\\.)irefood\\.com$/.test(location.hostname)) {{
+    !function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)}};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '{META_PIXEL}');
+    fbq('track', 'PageView');
+  }}
+</script>
+"""
+    return out
 
 
 def analytics_body():
@@ -58,7 +69,7 @@ ADDR = "경기 구리시 갈매순환로166번길 46 금강펜테리움 IX타워
 SNS = {
     "스마트스토어": "https://smartstore.naver.com/sunbong_food",
     "YouTube": "https://www.youtube.com/channel/UCzcJfWSfV6122N1JzlV9mwQ",
-    "Instagram": "https://www.instagram.com/sunbong_food/?hl=ko",
+    "Instagram": "https://www.instagram.com/ireglobal.official/",
 }
 PRIVACY_NAME = "개인정보처리방침"
 
